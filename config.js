@@ -49,11 +49,9 @@ const CONFIG = {
   // Referências de cortes de clientes (galeria).
   // Coloque as fotos em assets/galeria/ e liste aqui.
   galeria: [
-    { foto: "assets/galeria/1.jpg", titulo: "Low Fade + Barba",    cliente: "Lucas" },
-    { foto: "assets/galeria/2.jpg", titulo: "Mid Fade Texturizado", cliente: "Rafael" },
-    { foto: "assets/galeria/3.jpg", titulo: "Social Clássico",     cliente: "André" },
-    { foto: "assets/galeria/4.jpg", titulo: "Nevou",               cliente: "Gabriel" },
-    { foto: "assets/galeria/5.jpg", titulo: "Corte Infantil",      cliente: "Pedro" },
-    { foto: "assets/galeria/6.jpg", titulo: "Barba Desenhada",     cliente: "Matheus" },
+    { foto: "assets/galeria/jit-fade-1.jpg",   titulo: "JIT Fade",   cliente: "Com mechas loiras" },
+    { foto: "assets/galeria/jit-fade-2.jpg",   titulo: "JIT Fade",   cliente: "Com luzes / nevou" },
+    { foto: "assets/galeria/taper-fade-1.jpg", titulo: "Taper Fade", cliente: "Cacheado" },
+    { foto: "assets/galeria/taper-fade-2.jpg", titulo: "Taper Fade", cliente: "Cacheado com risco" },
   ],
 };
