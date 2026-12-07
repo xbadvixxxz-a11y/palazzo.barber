@@ -11,6 +11,11 @@ const CONFIG = {
   // Formato: 55 + DDD + número, só dígitos. Ex.: "5511987654321"
   whatsapp: "5535992185770",
 
+  // Chave do CallMeBot: faz o agendamento chegar DIRETO no WhatsApp acima,
+  // sem o cliente precisar enviar mensagem. Veja o passo a passo no README.
+  // Deixe vazio ("") para usar o modo antigo (cliente envia pelo WhatsApp).
+  callmebotApiKey: "",
+
   endereco: "Av. Monsenhor Mancini, 450 - Vila Dalva, São Sebastião do Paraíso - MG, 37950-000",
   instagram: "@palazzobarber",
 

@@ -309,6 +309,12 @@
     const ag = lista.find((a) => a.id === b.dataset.cancel);
     if (!ag || !confirm(`Cancelar ${ag.servico} em ${fmtDiaLongo(fromIso(ag.dia))} às ${ag.hora}?`)) return;
     save(LS_AGENDA, lista.filter((a) => a.id !== ag.id));
+    if (envioAutomatico()) {
+      avisarDono(`❌ *CANCELAMENTO — Palazzo Barber*\n\n👤 ${ag.nome}\n📱 ${maskTel(ag.tel)}\n✂️ ${ag.servico}\n📅 ${fmtDiaLongo(fromIso(ag.dia))}\n🕒 ${ag.hora}`);
+      toast("Agendamento cancelado. A barbearia foi avisada.");
+      refreshAgenda();
+      return;
+    }
     abrirWhats(`Olá, Palazzo Barber! Preciso *cancelar* meu agendamento:\n\n✂️ ${ag.servico}\n📅 ${fmtDiaLongo(fromIso(ag.dia))}\n🕒 ${ag.hora}\n👤 ${ag.nome}`);
     refreshAgenda();
   });
@@ -327,6 +333,31 @@
 
   const cliSalvo = load(LS_CLIENTE, null);
   if (cliSalvo) { inNome.value = cliSalvo.nome; inTel.value = maskTel(cliSalvo.tel); }
+
+  // Envio automático para o WhatsApp do dono (CallMeBot).
+  // O cliente não precisa enviar nada: a mensagem chega direto no número da barbearia.
+  const envioAutomatico = () => Boolean(CONFIG.callmebotApiKey);
+  function avisarDono(texto) {
+    const url = `https://api.callmebot.com/whatsapp.php?phone=${CONFIG.whatsapp}` +
+      `&text=${encodeURIComponent(texto)}&apikey=${encodeURIComponent(CONFIG.callmebotApiKey)}`;
+    // no-cors: a resposta não pode ser lida pelo navegador, mas a mensagem é enviada
+    return fetch(url, { mode: "no-cors" }).then(() => true, () => false);
+  }
+  function linkConfirmarCliente(ag) {
+    const txt =
+      `Olá, ${ag.nome}! Aqui é da *Palazzo Barber* ✂️\n\n` +
+      `Seu horário está *confirmado*:\n` +
+      `✂️ ${ag.servico}\n📅 ${fmtDiaLongo(fromIso(ag.dia))}\n🕒 ${ag.hora}\n💰 ${brl(ag.preco)}\n\n` +
+      `📍 ${CONFIG.endereco}\n\nTe esperamos!`;
+    return `https://wa.me/55${ag.tel}?text=${encodeURIComponent(txt)}`;
+  }
+  function msgDono(ag) {
+    return `💈 *NOVO AGENDAMENTO — Palazzo Barber*\n\n` +
+      `👤 ${ag.nome}\n📱 ${maskTel(ag.tel)}\n` +
+      `✂️ ${ag.servico} (${brl(ag.preco)})\n` +
+      `📅 ${fmtDiaLongo(fromIso(ag.dia))}\n🕒 ${ag.hora}\n\n` +
+      `👉 Toque para confirmar com o cliente:\n${linkConfirmarCliente(ag)}`;
+  }
 
   function abrirWhats(texto) {
     const url = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(texto)}`;
@@ -360,19 +391,49 @@
     const ag = { id: Date.now().toString(36), servico: s.nome, duracao: s.duracao, preco: s.preco, dia: state.dia, hora: state.hora, nome, tel };
     save(LS_AGENDA, [...agendamentos(), ag]);
 
-    abrirWhats(
-      `Olá, Palazzo Barber! Gostaria de *agendar um horário*:\n\n` +
-      `✂️ Serviço: ${s.nome}\n` +
-      `📅 Dia: ${fmtDiaLongo(fromIso(state.dia))}\n` +
-      `🕒 Horário: ${state.hora}\n` +
-      `💰 Valor: ${brl(s.preco)}\n\n` +
-      `👤 Nome: ${nome}\n` +
-      `📱 Telefone: ${maskTel(tel)}`
-    );
-    toast("Agendamento enviado! Finalize a mensagem no WhatsApp.");
+    if (envioAutomatico()) {
+      const btn = e.submitter || $("#formCadastro button[type=submit]");
+      btn.disabled = true;
+      avisarDono(msgDono(ag)).then((ok) => {
+        btn.disabled = false;
+        if (!ok) {
+          // sem internet / bloqueado: desfaz e avisa
+          save(LS_AGENDA, agendamentos().filter((a) => a.id !== ag.id));
+          refreshAgenda();
+          erro.textContent = "Não foi possível enviar agora. Verifique sua internet e tente de novo.";
+          return;
+        }
+        mostrarSucesso(ag);
+      });
+    } else {
+      abrirWhats(
+        `Olá, Palazzo Barber! Gostaria de *agendar um horário*:\n\n` +
+        `✂️ Serviço: ${s.nome}\n` +
+        `📅 Dia: ${fmtDiaLongo(fromIso(state.dia))}\n` +
+        `🕒 Horário: ${state.hora}\n` +
+        `💰 Valor: ${brl(s.preco)}\n\n` +
+        `👤 Nome: ${nome}\n` +
+        `📱 Telefone: ${maskTel(tel)}`
+      );
+      toast("Agendamento enviado! Finalize a mensagem no WhatsApp.");
+    }
     state.hora = null;
     refreshAgenda();
   });
+
+  function mostrarSucesso(ag) {
+    $("#okResumo").innerHTML =
+      `<strong>${esc(ag.servico)}</strong><br>${fmtDiaLongo(fromIso(ag.dia))} às ${ag.hora}`;
+    $("#okTel").textContent = maskTel(ag.tel);
+    $("#sucesso").showModal();
+  }
+  $("#okFechar").addEventListener("click", () => $("#sucesso").close());
+
+  // Texto do botão conforme o modo de envio
+  if (envioAutomatico()) {
+    $("#btnConfirmar").innerHTML = "Confirmar agendamento";
+    $("#notaConfirmar").textContent = "Seu pedido vai direto para a barbearia. Você recebe a confirmação no seu WhatsApp.";
+  }
 
   /* ---------- Rodapé ---------- */
   $("#footerEndereco").textContent = CONFIG.endereco;

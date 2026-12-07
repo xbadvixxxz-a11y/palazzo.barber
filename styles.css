@@ -359,3 +359,11 @@ main { max-width: 1200px; margin: 0 auto; padding: 0 1.25rem; }
 .footer__addr { text-decoration: none; display: block; margin-top: .2rem; }
 .footer__addr:hover { color: var(--gold-light); }
 @media (max-width: 760px) { .local { grid-template-columns: 1fr; } .local__map { min-height: 260px; } }
+
+/* ---------- Sucesso ---------- */
+.okbox { border: 1px solid rgba(201,162,74,.5); border-radius: var(--radius); background: var(--surface); color: var(--silver); padding: 2rem 1.6rem 1.6rem; max-width: 380px; width: 92vw; text-align: center; box-shadow: var(--shadow); }
+.okbox::backdrop { background: rgba(0,0,0,.8); backdrop-filter: blur(4px); }
+.okbox__ico { width: 64px; height: 64px; margin: 0 auto 1rem; border-radius: 50%; display: grid; place-items: center; background: var(--gold-grad); color: #17130a; font-size: 2rem; font-weight: 700; }
+.okbox__title { font-family: var(--serif); font-size: 1.4rem; margin: 0 0 .8rem; color: var(--gold-light); }
+.okbox__resumo { margin: 0 0 .8rem; padding: .8rem; border-radius: 10px; background: var(--bg-2); border: 1px dashed var(--line); }
+.okbox .btn { margin-top: 1rem; }
