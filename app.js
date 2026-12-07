@@ -157,6 +157,9 @@
       return `<div class="${cls}"><span class="hours__day">${DIAS[d]}</span><span class="hours__time">${time}</span></div>`;
     }).join("");
     $("#enderecoTxt").textContent = CONFIG.endereco;
+    const q = encodeURIComponent(CONFIG.endereco);
+    $("#mapsLink").href = `https://www.google.com/maps/search/?api=1&query=${q}`;
+    $("#mapsFrame").src = `https://www.google.com/maps?q=${q}&output=embed`;
   }
 
   /* ---------- Render: galeria ---------- */
@@ -373,6 +376,7 @@
 
   /* ---------- Rodapé ---------- */
   $("#footerEndereco").textContent = CONFIG.endereco;
+  $("#footerEndereco").href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CONFIG.endereco)}`;
   $("#footerInsta").textContent = CONFIG.instagram;
   $("#footerWhats").href = `https://wa.me/${CONFIG.whatsapp}`;
   $("#ano").textContent = new Date().getFullYear();

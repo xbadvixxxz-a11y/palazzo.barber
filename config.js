@@ -9,9 +9,9 @@ const CONFIG = {
 
   // Número do WhatsApp que recebe os agendamentos.
   // Formato: 55 + DDD + número, só dígitos. Ex.: "5511987654321"
-  whatsapp: "5500000000000",
+  whatsapp: "5535992185770",
 
-  endereco: "Rua Exemplo, 123 — Centro",
+  endereco: "Av. Monsenhor Mancini, 450 - Vila Dalva, São Sebastião do Paraíso - MG, 37950-000",
   instagram: "@palazzobarber",
 
   // Intervalo entre horários na agenda (minutos)
@@ -36,14 +36,11 @@ const CONFIG = {
   // foto: coloque a imagem em assets/cortes/ com o nome indicado.
   // Se a foto não existir, aparece um card elegante no lugar.
   servicos: [
-    { id: "corte",       nome: "Corte Clássico",      preco: 45,  duracao: 30, foto: "assets/cortes/classico.jpg",    desc: "Tesoura e máquina, acabamento na navalha." },
-    { id: "degrade",     nome: "Degradê",             preco: 50,  duracao: 40, foto: "assets/cortes/degrade.jpg",     desc: "Fade baixo, médio ou alto, transição perfeita." },
-    { id: "social",      nome: "Corte Social",        preco: 45,  duracao: 30, foto: "assets/cortes/social.jpg",      desc: "Elegante e discreto, ideal para o dia a dia." },
-    { id: "barba",       nome: "Barba Completa",      preco: 35,  duracao: 30, foto: "assets/cortes/barba.jpg",       desc: "Toalha quente, navalha e hidratação." },
-    { id: "combo",       nome: "Corte + Barba",       preco: 75,  duracao: 60, foto: "assets/cortes/combo.jpg",       desc: "O tratamento completo Palazzo." },
-    { id: "infantil",    nome: "Corte Infantil",      preco: 40,  duracao: 30, foto: "assets/cortes/infantil.jpg",    desc: "Até 12 anos, com toda paciência." },
-    { id: "sobrancelha", nome: "Sobrancelha",         preco: 15,  duracao: 10, foto: "assets/cortes/sobrancelha.jpg", desc: "Design na navalha." },
-    { id: "platinado",   nome: "Platinado / Nevou",   preco: 120, duracao: 120, foto: "assets/cortes/platinado.jpg",  desc: "Descoloração com tonalização." },
+    { id: "corte",   nome: "Corte Clássico", preco: 30, duracao: 30, foto: "assets/cortes/classico.jpg", desc: "Tesoura e máquina, acabamento na navalha." },
+    { id: "degrade", nome: "Degradê",        preco: 35, duracao: 40, foto: "assets/cortes/degrade.jpg",  desc: "Fade baixo, médio ou alto, transição perfeita." },
+    { id: "social",  nome: "Corte Social",   preco: 35, duracao: 30, foto: "assets/cortes/social.jpg",   desc: "Elegante e discreto, ideal para o dia a dia." },
+    { id: "barba",   nome: "Barba Completa", preco: 30, duracao: 30, foto: "assets/cortes/barba.jpg",    desc: "Toalha quente, navalha e hidratação." },
+    { id: "combo",   nome: "Corte + Barba",  preco: 55, duracao: 60, foto: "assets/cortes/combo.jpg",    desc: "O tratamento completo Palazzo." },
   ],
 
   // Referências de cortes de clientes (galeria).

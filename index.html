@@ -108,7 +108,15 @@
         <div class="status status--center" id="statusNow2"></div>
       </header>
       <div class="hours" id="tabelaHorarios"></div>
-      <p class="muted center small" id="enderecoTxt"></p>
+      <div class="local">
+        <div class="local__info">
+          <p class="eyebrow">Localização</p>
+          <h3 class="local__title">Onde estamos</h3>
+          <p class="muted" id="enderecoTxt"></p>
+          <a class="btn btn--gold btn--sm" id="mapsLink" target="_blank" rel="noopener">Abrir no Google Maps <span aria-hidden="true">→</span></a>
+        </div>
+        <iframe class="local__map" id="mapsFrame" title="Mapa da Palazzo Barber" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
     </section>
 
     <!-- ============ AGENDAR / HORÁRIOS LIVRES ============ -->
@@ -186,7 +194,7 @@
       <img src="assets/logo.webp" alt="Palazzo Barber" class="footer__logo" />
       <div>
         <p class="footer__title">Palazzo Barber</p>
-        <p class="muted small" id="footerEndereco"></p>
+        <a class="muted small footer__addr" id="footerEndereco" target="_blank" rel="noopener"></a>
       </div>
       <div class="footer__links">
         <a href="#" id="footerWhats" target="_blank" rel="noopener">WhatsApp</a>

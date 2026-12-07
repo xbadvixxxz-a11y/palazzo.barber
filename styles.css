@@ -349,3 +349,13 @@ main { max-width: 1200px; margin: 0 auto; padding: 0 1.25rem; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- Localização ---------- */
+.local { max-width: 960px; margin: 2.5rem auto 0; display: grid; grid-template-columns: 1fr 1.4fr; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.local__info { padding: 2rem; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: .4rem; }
+.local__title { font-family: var(--serif); font-size: 1.4rem; margin: 0; color: var(--silver); }
+.local__info .btn { margin-top: .8rem; }
+.local__map { width: 100%; min-height: 320px; height: 100%; border: 0; filter: grayscale(.6) contrast(1.05); }
+.footer__addr { text-decoration: none; display: block; margin-top: .2rem; }
+.footer__addr:hover { color: var(--gold-light); }
+@media (max-width: 760px) { .local { grid-template-columns: 1fr; } .local__map { min-height: 260px; } }
