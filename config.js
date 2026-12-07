@@ -55,5 +55,7 @@ const CONFIG = {
     { foto: "assets/galeria/jit-fade-2.jpg",   titulo: "JIT Fade",   cliente: "Com luzes / nevou" },
     { foto: "assets/galeria/taper-fade-1.jpg", titulo: "Taper Fade", cliente: "Cacheado" },
     { foto: "assets/galeria/taper-fade-2.jpg", titulo: "Taper Fade", cliente: "Cacheado com risco" },
+    { foto: "assets/galeria/corte-social-1.jpg", titulo: "Corte Social", cliente: "Topete texturizado" },
+    { foto: "assets/galeria/corte-social-2.jpg", titulo: "Corte Social", cliente: "Clássico com volume" },
   ],
 };
