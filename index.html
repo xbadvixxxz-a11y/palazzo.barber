@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Palazzo Barber — Agenda</title>
+  <meta name="description" content="Palazzo Barber: modelos de corte, preços, horários e agendamento online pelo WhatsApp." />
+  <meta name="theme-color" content="#111112" />
+  <link rel="icon" href="assets/logo.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a href="#inicio" class="brand" data-tab-link="inicio" aria-label="Palazzo Barber — início">
+        <img src="assets/logo.webp" alt="" class="brand__logo" />
+        <span class="brand__text">
+          <span class="brand__name">PALAZZO</span>
+          <span class="brand__sub">BARBER</span>
+        </span>
+      </a>
+
+      <nav class="tabs" role="tablist" aria-label="Seções">
+        <a href="#inicio"      role="tab" class="tab" data-tab-link="inicio">Início</a>
+        <a href="#cortes"      role="tab" class="tab" data-tab-link="cortes">Cortes</a>
+        <a href="#precos"      role="tab" class="tab" data-tab-link="precos">Preços</a>
+        <a href="#horarios"    role="tab" class="tab" data-tab-link="horarios">Funcionamento</a>
+        <a href="#agendar"     role="tab" class="tab" data-tab-link="agendar">Horários livres</a>
+        <a href="#referencias" role="tab" class="tab" data-tab-link="referencias">Referências</a>
+      </nav>
+
+      <a href="#agendar" class="btn btn--gold topbar__cta" data-tab-link="agendar">Agendar</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ INÍCIO ============ -->
+    <section id="inicio" class="panel" role="tabpanel" aria-label="Início">
+      <div class="hero">
+        <div class="hero__text">
+          <p class="eyebrow">Estilo · Tradição · Confiança</p>
+          <h1 class="display">Mais que um <em>corte</em>,<br />uma experiência.</h1>
+          <p class="lead">Cortes precisos, degradês limpos e barba feita na navalha. Escolha seu estilo, veja os horários livres e agende em segundos pelo WhatsApp.</p>
+          <div class="hero__actions">
+            <a href="#agendar" class="btn btn--gold" data-tab-link="agendar">Agendar horário <span aria-hidden="true">→</span></a>
+            <a href="#cortes" class="btn btn--ghost" data-tab-link="cortes">Ver cortes</a>
+          </div>
+          <div class="status" id="statusNow"></div>
+        </div>
+        <div class="hero__art">
+          <div class="hero__frame">
+            <img src="assets/logo.webp" alt="Logo Palazzo Barber" />
+          </div>
+        </div>
+      </div>
+
+      <ul class="features">
+        <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg></span><div><strong>Barbeiros experientes</strong><span>Técnica e atenção a cada detalhe.</span></div></li>
+        <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg></span><div><strong>Produtos premium</strong><span>Só o melhor para seu cabelo e barba.</span></div></li>
+        <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></span><div><strong>Agenda online</strong><span>Escolha o horário e confirme no WhatsApp.</span></div></li>
+        <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/></svg></span><div><strong>Higiene total</strong><span>Material esterilizado a cada cliente.</span></div></li>
+      </ul>
+
+      <div class="split">
+        <div class="split__dark">
+          <p class="eyebrow">Pronto para o próximo corte?</p>
+          <h2 class="title">Seu estilo,<br />nossa paixão.</h2>
+          <p class="muted">Conforto, estilo e confiança na mesma cadeira.</p>
+          <p class="signature">Palazzo Barber</p>
+        </div>
+        <div class="split__light">
+          <span class="ico ico--lg" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></span>
+          <p class="eyebrow">Agendamento rápido</p>
+          <h2 class="title">Reserve seu horário hoje</h2>
+          <a href="#agendar" class="btn btn--dark" data-tab-link="agendar">Agendar agora <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CORTES ============ -->
+    <section id="cortes" class="panel" role="tabpanel" aria-label="Modelos de corte" hidden>
+      <header class="panel__head">
+        <p class="eyebrow">Nossos serviços</p>
+        <h2 class="title">Precisão em <em>cada detalhe</em></h2>
+        <p class="muted">Do clássico ao moderno. Escolha o seu e agende direto.</p>
+      </header>
+      <div class="cards" id="cardsCortes"></div>
+    </section>
+
+    <!-- ============ PREÇOS ============ -->
+    <section id="precos" class="panel" role="tabpanel" aria-label="Preços" hidden>
+      <header class="panel__head">
+        <p class="eyebrow">Tabela de valores</p>
+        <h2 class="title">Preços</h2>
+        <p class="muted">Pagamento em dinheiro, Pix ou cartão.</p>
+      </header>
+      <div class="menu" id="menuPrecos"></div>
+    </section>
+
+    <!-- ============ FUNCIONAMENTO ============ -->
+    <section id="horarios" class="panel" role="tabpanel" aria-label="Horário de funcionamento" hidden>
+      <header class="panel__head">
+        <p class="eyebrow">Quando estamos abertos</p>
+        <h2 class="title">Horário de funcionamento</h2>
+        <div class="status status--center" id="statusNow2"></div>
+      </header>
+      <div class="hours" id="tabelaHorarios"></div>
+      <p class="muted center small" id="enderecoTxt"></p>
+    </section>
+
+    <!-- ============ AGENDAR / HORÁRIOS LIVRES ============ -->
+    <section id="agendar" class="panel" role="tabpanel" aria-label="Horários disponíveis e agendamento" hidden>
+      <header class="panel__head">
+        <p class="eyebrow">Agenda online</p>
+        <h2 class="title">Horários disponíveis</h2>
+        <p class="muted">Escolha o serviço, o dia e o horário. A confirmação é feita pelo WhatsApp.</p>
+      </header>
+
+      <div class="booking">
+        <ol class="steps">
+          <li class="step">
+            <h3 class="step__title"><span class="step__n">1</span> Serviço</h3>
+            <div class="chips" id="pickServico"></div>
+          </li>
+          <li class="step">
+            <h3 class="step__title"><span class="step__n">2</span> Dia</h3>
+            <div class="days" id="pickDia"></div>
+          </li>
+          <li class="step">
+            <h3 class="step__title"><span class="step__n">3</span> Horário</h3>
+            <div class="slots" id="pickHora"><p class="muted small">Escolha um dia para ver os horários livres.</p></div>
+          </li>
+        </ol>
+
+        <aside class="summary">
+          <h3 class="summary__title">Seu agendamento</h3>
+          <dl class="summary__list">
+            <div><dt>Serviço</dt><dd id="sumServico">—</dd></div>
+            <div><dt>Dia</dt><dd id="sumDia">—</dd></div>
+            <div><dt>Horário</dt><dd id="sumHora">—</dd></div>
+            <div><dt>Valor</dt><dd id="sumValor">—</dd></div>
+          </dl>
+
+          <form id="formCadastro" class="form" novalidate>
+            <h4 class="form__title"><span class="step__n">4</span> Cadastro</h4>
+            <label class="field">
+              <span>Nome</span>
+              <input type="text" id="inNome" name="nome" autocomplete="name" placeholder="Seu nome" required />
+            </label>
+            <label class="field">
+              <span>WhatsApp / Telefone</span>
+              <input type="tel" id="inTel" name="telefone" autocomplete="tel" inputmode="numeric" placeholder="(00) 00000-0000" required />
+            </label>
+            <p class="form__error" id="formErro" role="alert"></p>
+            <button type="submit" class="btn btn--gold btn--block">
+              <svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zm8.4-18.2C18.1 1.3 15.2.1 12 .1 5.5.1.1 5.4.1 12c0 2.1.5 4.1 1.6 5.9L0 24l6.3-1.7c1.7.9 3.7 1.4 5.7 1.4 6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.5-8.2z"/></svg>
+              Confirmar pelo WhatsApp
+            </button>
+            <p class="muted tiny">Ao confirmar, abrimos o WhatsApp da barbearia com seu agendamento pronto para enviar.</p>
+          </form>
+
+          <div class="mybookings" id="meusAgendamentos" hidden>
+            <h4 class="form__title">Meus agendamentos</h4>
+            <ul id="listaMeus"></ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ REFERÊNCIAS ============ -->
+    <section id="referencias" class="panel" role="tabpanel" aria-label="Referências de clientes" hidden>
+      <header class="panel__head">
+        <p class="eyebrow">Feito na Palazzo</p>
+        <h2 class="title">Referências de clientes</h2>
+        <p class="muted">Inspire-se nos cortes dos nossos clientes. Toque na foto para ampliar.</p>
+      </header>
+      <div class="gallery" id="galeria"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <img src="assets/logo.webp" alt="Palazzo Barber" class="footer__logo" />
+      <div>
+        <p class="footer__title">Palazzo Barber</p>
+        <p class="muted small" id="footerEndereco"></p>
+      </div>
+      <div class="footer__links">
+        <a href="#" id="footerWhats" target="_blank" rel="noopener">WhatsApp</a>
+        <span class="muted small" id="footerInsta"></span>
+      </div>
+    </div>
+    <div class="footer__rule"><span>✂</span></div>
+    <p class="muted tiny center">© <span id="ano"></span> Palazzo Barber. Todos os direitos reservados.</p>
+  </footer>
+
+  <!-- Lightbox -->
+  <dialog class="lightbox" id="lightbox">
+    <button class="lightbox__close" aria-label="Fechar" id="lbFechar">×</button>
+    <div class="lightbox__media" id="lbMedia"></div>
+    <p class="lightbox__cap" id="lbCap"></p>
+  </dialog>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
